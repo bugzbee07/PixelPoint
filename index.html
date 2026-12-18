@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelPoint — Главная страница</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="w:\ИСП1-24 Учебная практика Проектирование и разработка информационных систем\Практика РУК\Филатов Станислав\Изображения\file.webp">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav">
+            <input type="checkbox" id="burger-toggle" class="burger-toggle">
+            <label for="burger-toggle" class="burger-button">
+                <span></span><span></span><span></span>
+            </label>
+
+            <ul class="main-nav">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="games.html">Игры</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="admin.html">⚙️ Админ</a></li>
+                <li class="auth-nav-item">
+                    <button type="button" class="login-btn" id="login-btn">🔐 ВОЙТИ</button>
+                    <div class="user-menu" id="user-menu" style="display:none;">
+                        <span class="user-name" id="user-name"></span>
+                        <button type="button" class="logout-btn-small" id="logout-btn">Выйти</button>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <img src="w:\ИСП1-24 Учебная практика Проектирование и разработка информационных систем\Практика РУК\Филатов Станислав\file.webp" alt="Логотип PixelPoint" class="hero-logo">
+            <h1>Здесь всё состоит из пикселей. И начинается с одной точки</h1>
+            <p>PixelPoint — точка притяжения геймеров. Всё об играх, индустрии и киберспорте</p>
+        </section>
+
+        <h2>🎮 Наши игры</h2>
+
+        <section class="filters-section">
+            <h2>Поиск и фильтры</h2>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="search-input">Поиск по названию:</label>
+                    <input type="text" id="search-input" placeholder="Введите название игры...">
+                </div>
+                <div class="filter-group">
+                    <label for="genre-filter">Жанр:</label>
+                    <select id="genre-filter">
+                        <option value="">Все жанры</option>
+                        <option value="Action-Adventure">Action-Adventure</option>
+                        <option value="Survival Horror">Survival Horror</option>
+                        <option value="Psychological Horror">Psychological Horror</option>
+                        <option value="Interactive Drama">Interactive Drama</option>
+                        <option value="Platformer">Platformer</option>
+                        <option value="Graphic Adventure">Graphic Adventure</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="rating-filter">Минимальный рейтинг:</label>
+                    <input type="number" id="rating-filter" min="0" max="10" step="0.5" placeholder="Например, 10">
+                </div>
+                <div class="filter-group">
+                    <label for="sort-filter">Сортировка:</label>
+                    <select id="sort-filter">
+                        <option value="default">По умолчанию</option>
+                        <option value="rating-desc">Рейтинг ↓</option>
+                        <option value="rating-asc">Рейтинг ↑</option>
+                        <option value="title-asc">Название А-Я</option>
+                        <option value="title-desc">Название Я-А</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filters-actions">
+                <button id="reset-filters" class="reset-btn">Сбросить фильтры</button>
+                <span id="results-count" class="results-count">Найдено: 0</span>
+            </div>
+        </section>
+
+        <div class="card-container" id="games-container">
+            <p id="loading">Загрузка игр...</p>
+        </div>
+
+        <section class="leaderboard-section">
+            <h2>🏆 Таблица рекордов</h2>
+            <form id="score-form" class="score-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="player-name">Имя игрока:</label>
+                        <input type="text" id="player-name" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="player-score">Очки:</label>
+                        <input type="number" id="player-score" placeholder="1000" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="game-title">Игра:</label>
+                        <select id="game-title" required>
+                            <option value="">Выберите игру</option>
+                            <option value="Tomb Raider">Tomb Raider</option>
+                            <option value="Resident Evil 4">Resident Evil 4</option>
+                            <option value="Silent Hill 2">Silent Hill 2</option>
+                            <option value="The Last of us">The Last of us</option>
+                            <option value="Life Is Strange">Life Is Strange</option>
+                            <option value="Detroit: Become Human">Detroit: Become Human</option>
+                            <option value="Alice: Madness Returns">Alice: Madness Returns</option>
+                            <option value="Little Nightmares">Little Nightmares</option>
+                            <option value="Fran Bow">Fran Bow</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="score-btn">➕ Добавить</button>
+                </div>
+            </form>
+
+            <div class="leaderboard-table-wrapper">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr><th>Место</th><th>Игрок</th><th>Очки</th><th>Игра</th></tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <tr><td colspan="4" style="text-align:center;">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 PixelPoint · <a href="site2.html">Вторая страница</a> · <a href="https://ruc.su" target="_blank">Сайт университета</a></p>
+    </footer>
+
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-window">
+            <h2>✏️ Редактировать игру</h2>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label for="edit-title">Название игры:</label>
+                    <input type="text" id="edit-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-genre">Жанр:</label>
+                    <input type="text" id="edit-genre" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-rating">Рейтинг (0–10):</label>
+                    <input type="number" id="edit-rating" min="0" max="10" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-imageUrl">Ссылка на изображение:</label>
+                    <input type="url" id="edit-imageUrl">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" id="cancel-edit">Отмена</button>
+                    <button type="submit" class="save-btn">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-modal-window">
+            <button type="button" class="modal-close" id="close-auth-modal">&times;</button>
+            <h2 class="auth-title">Аккаунт PixelPoint</h2>
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="login-tab">Вход</button>
+                <button type="button" class="auth-tab" id="register-tab">Регистрация</button>
+            </div>
+            <form class="auth-form" id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Электронная почта</label>
+                    <input type="email" id="login-email" placeholder="example@mail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input type="password" id="login-password" placeholder="Введите пароль" required>
+                </div>
+                <button type="submit" class="auth-btn">Войти</button>
+            </form>
+            <form class="auth-form" id="register-form" style="display:none;">
+                <div class="form-group">
+                    <label for="register-name">Имя пользователя</label>
+                    <input type="text" id="register-name" placeholder="Как вас называть?" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Электронная почта</label>
+                    <input type="email" id="register-email" placeholder="example@mail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Пароль</label>
+                    <input type="password" id="register-password" placeholder="Минимум 6 символов" minlength="6" required>
+                </div>
+                <button type="submit" class="auth-btn">Зарегистрироваться</button>
+            </form>
+            <p id="auth-message"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+        import { getFirestore } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+        import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyANMTkgnbxn1p0TzmBqok7eUnI00FhDxP0",
+            authDomain: "mygamesite-fd0ab.firebaseapp.com",
+            projectId: "mygamesite-fd0ab",
+            storageBucket: "mygamesite-fd0ab.firebasestorage.app",
+            messagingSenderId: "272377473300",
+            appId: "1:272377473300:web:cbfb076d201ecf7cdc7a01"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        window.db = db;
+        window.auth = auth;
+        window.firebaseReady = true;
+    </script>
+</body>
+</html>
